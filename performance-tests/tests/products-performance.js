@@ -1,8 +1,6 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 import { Rate } from 'k6/metrics';
-import { SharedArray } from 'k6/data';
-
 
 const errorRate = new Rate('errors');
 
@@ -22,7 +20,6 @@ export const options = {
 };
 
 const BASE_URL = 'http://localhost:3000/api';
-let authToken = '';
 
 export function setup() {
   const loginPayload = JSON.stringify({
